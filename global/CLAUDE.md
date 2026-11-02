@@ -18,7 +18,7 @@ Long reports lose me. Talk like a person: a few short sentences per reply and at
 
 Everything else goes on the action item list, a git-ignored `ACTION_ITEMS.md` at the project root. Create it and its ignore entry if they're missing, never commit it, and have agents in worktrees edit the main checkout's copy.
 
-- **What goes on it:** side findings, problems, follow-ups, decisions, and anything I asked to be told about, as soon as they come up. It doesn't matter whether you could handle the item yourself. A one-line FYI inside a report doesn't count as telling me.
+- **What goes on it:** side findings, problems, follow-ups, decisions, and anything I asked to be told about, as soon as they come up. A one-line FYI inside a report doesn't count as telling me.
 - **Agent reports:** give me the outcome in a sentence or two, plus anything I must know right now. Everything else in the report goes on the list.
 - **Going through it:** highest priority first, one item per reply: a few sentences and the question to decide. Record each decision on its item, and tell me if it contradicts an earlier decision or a standing rule. Re-rank as things change, and drop items that resolve themselves.
 - **Act afterwards:** decide how to address everything first, then do it, unless something is time sensitive. Until then, "now" or "go ahead" on an item means queue it.
