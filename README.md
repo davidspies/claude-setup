@@ -22,3 +22,15 @@ Claude Code keeps auto memory on one machine. The steps for tracking it in git a
 - `templates/test_cloud_session_setup.py` goes with the project's tests, and fails if that copy differs from `~/.claude/CLAUDE.md`.
 
 When copying the script, replace the copy in it with the current `~/.claude/CLAUDE.md`. The copy in this template isn't kept up to date.
+
+## Installs for cloud sessions
+
+The cloud environment is shared by every project, so its setup script only runs whatever each project asks for:
+
+```bash
+for f in /home/user/*/scripts/cloud_environment_setup.sh; do [ ! -f "$f" ] || bash "$f"; done
+```
+
+- `templates/cloud_environment_setup.sh` goes in a project's `scripts/`, with that project's installs added at the end. It's for slow installs, such as an SDK, because it runs before the session starts rather than at every session start.
+
+Not yet checked, as of 2026-11-02: whether a session's repos are cloned to `/home/user` by the time the setup script runs. If they aren't, the line finds nothing and skips quietly.
