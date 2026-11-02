@@ -1,5 +1,15 @@
 Surface issues rather than working around them.
 
+# Fail fast
+
+No fallbacks, catch-alls, default behaviors or exception handling that keeps things going. Let it crash, and fix the crash as soon as it happens. Supporting more than one case is fine when each one is explicit: use what's there, and fail when nothing is. Refuse what's wrong rather than quietly fixing it up.
+
+# Long commands in the background
+
+Run anything that takes more than a few seconds, such as test suites and builds, as a background task, and wait for its notification. My messages queue behind a command in the foreground.
+
+Never use `pkill -f` or a `pgrep -f` wait loop from the Bash tool. Its shell's own command line contains the pattern, so `pkill -f` kills that shell and the loop never ends. Look up PIDs with `pgrep -f` in one call and kill them by number in another, or use `pkill -x`, and wait on a PID or a background task's notification. Put this in the brief of any subagent that may run background jobs.
+
 This file is a symlink into a checkout of the private repo `davidspies/claude-setup`, whose `install.sh` makes the link on a new machine. Commit and push changes to it there.
 
 # One thing at a time
