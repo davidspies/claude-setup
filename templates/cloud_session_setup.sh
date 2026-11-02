@@ -1,26 +1,29 @@
 #!/usr/bin/env bash
-# Cloud-session setup, run by the SessionStart hook in .claude/settings.json.
-# It does nothing outside a Claude Code cloud session (CLAUDE_CODE_REMOTE).
-# In one, it points Claude Code's auto-memory directory for this clone at the
-# repo's agent-memory/, the cloud twin of the workstation's symlink. Memories
-# written in a cloud session are files in the clone: commit and push them, or
-# they go with the VM.
+# Session setup, run by the SessionStart hook in .claude/settings.json.
+# It points Claude Code's auto-memory directory for this clone at the repo's
+# agent-memory/, so a fresh clone sets itself up on any machine. Worktrees share
+# the main checkout's memory, so they're skipped. In a cloud session it also
+# writes the user's global instructions. Memories written in a cloud session are
+# files in the clone: commit and push them, or they go with the VM.
 set -euo pipefail
 
-[[ "${CLAUDE_CODE_REMOTE:-}" == true ]] || exit 0
-
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-# Claude Code's project key: the clone's path, non-alphanumerics as '-'.
-KEY="$(printf '%s' "$REPO" | sed 's/[^A-Za-z0-9]/-/g')"
-MEM="$HOME/.claude/projects/$KEY/memory"
 
-[[ -d "$REPO/agent-memory" ]] || { echo "cloud_session_setup: no $REPO/agent-memory" >&2; exit 1; }
-if [[ -e "$MEM" && ! -L "$MEM" ]]; then
-  echo "cloud_session_setup: $MEM exists and is not a symlink; refusing to replace it" >&2
-  exit 1
+if [[ "$(git -C "$REPO" rev-parse --git-dir)" == "$(git -C "$REPO" rev-parse --git-common-dir)" ]]; then
+  # Claude Code's project key: the clone's path, non-alphanumerics as '-'.
+  KEY="$(printf '%s' "$REPO" | sed 's/[^A-Za-z0-9]/-/g')"
+  MEM="$HOME/.claude/projects/$KEY/memory"
+
+  [[ -d "$REPO/agent-memory" ]] || { echo "session setup: no $REPO/agent-memory" >&2; exit 1; }
+  if [[ -e "$MEM" && ! -L "$MEM" ]]; then
+    echo "session setup: $MEM exists and is not a symlink; refusing to replace it" >&2
+    exit 1
+  fi
+  mkdir -p "$(dirname "$MEM")"
+  ln -sfn "$REPO/agent-memory" "$MEM"
 fi
-mkdir -p "$(dirname "$MEM")"
-ln -sfn "$REPO/agent-memory" "$MEM"
+
+[[ "${CLAUDE_CODE_REMOTE:-}" == true ]] || exit 0
 
 # The user's instructions: a copy of the workstation's ~/.claude/CLAUDE.md,
 # which a cloud session doesn't get. test_cloud_session_setup.py fails when
@@ -53,7 +56,7 @@ Claude Code keeps auto memory outside the repo, on one machine, with no history,
 For any project in a git repo, when `~/.claude/projects/<key>/memory` isn't already a symlink, set this up before saving a memory there. If the repo is public or shared, ask first, because memories become visible to anyone who can read it.
 
 1. Move that folder to `agent-memory/` at the repo root, creating it if needed, and symlink the old path to it.
-2. From the templates in the private repo `davidspies/claude-setup`, add `scripts/cloud_session_setup.sh` and `test_cloud_session_setup.py`, with the project's other tests. In a cloud session, the script makes the same symlink and writes a copy of this file. The test fails if that copy differs from `~/.claude/CLAUDE.md`, so when this file changes, each script's copy needs the same change.
+2. From the templates in the private repo `davidspies/claude-setup`, add `scripts/cloud_session_setup.sh` and `test_cloud_session_setup.py`, with the project's other tests. At each session start, the script makes the same symlink, so a fresh clone sets itself up, and in a cloud session it also writes a copy of this file. The test fails if that copy differs from `~/.claude/CLAUDE.md`, so when this file changes, each script's copy needs the same change.
 3. In `.claude/settings.json`, turn on `autoMemoryEnabled`, set `CLAUDE_CODE_DISABLE_AUTO_MEMORY` to `"0"`, and run the script from a `SessionStart` hook with matcher `startup|resume`.
 4. Add a section to the project's `CLAUDE.md` saying `agent-memory/` is the memory folder, that memories written in a cloud session must be committed and pushed or they're lost with the VM, and that a memory should point to the source of truth and date its claims rather than copy current values.
 5. Keep personal details, such as device addresses or facts about other people, in a git-ignored `agent-memory/personal.md` that's listed in `MEMORY.md`, and have tracked memories point to it. It won't exist in cloud sessions.
