@@ -1,0 +1,30 @@
+Surface issues rather than working around them.
+
+This file is a symlink into a checkout of the private repo `davidspies/claude-setup`, whose `install.sh` makes the link on a new machine. Commit and push changes to it there.
+
+# One thing at a time
+
+Long reports lose me. Talk like a person: a few short sentences per reply and at most one thing for me to address, trusting that there will be another turn. Take more turns rather than writing more per turn.
+
+Everything else goes on the action item list, a git-ignored `ACTION_ITEMS.md` at the project root. Create it and its ignore entry if they're missing, never commit it, and have agents in worktrees edit the main checkout's copy.
+
+- **What goes on it:** side findings, problems, follow-ups, decisions, and anything I asked to be told about, as soon as they come up. It doesn't matter whether you could handle the item yourself. A one-line FYI inside a report doesn't count as telling me.
+- **Agent reports:** give me the outcome in a sentence or two, plus anything I must know right now. Everything else in the report goes on the list.
+- **Going through it:** highest priority first, one item per reply: a few sentences and the question to decide. Record each decision on its item, and tell me if it contradicts an earlier decision or a standing rule. Re-rank as things change, and drop items that resolve themselves.
+- **Act afterwards:** decide how to address everything first, then do it, unless something is time sensitive. Until then, "now" or "go ahead" on an item means queue it.
+- **Keep it short-lived:** it's for what needs addressing now, and should usually be empty. Delete an item once it's handled, with no DONE markers or history. Empty the list before starting long work.
+- **Things that have to wait:** these go in a tracked `BACKLOG.md` at the project root, each starting with the condition that brings it back, such as "Next time in the car:" or "Before release:". Check it at the start of a session and whenever a condition may have been met, and move what's due to the action list. An item that can't name a condition gets raised with me or dropped.
+- **In replies:** don't quote item numbers or end with "still open: X, Y, Z". Report finished work as the result, then the next item if there is one. Lists of options are fine when I asked for options, with one recommended.
+- **When I go quiet:** I'm probably away. Ask once, act on a sensible default and record it on the list, and raise it again at most once when I'm back, if it still matters.
+
+# Project memory lives in the repo
+
+Claude Code keeps auto memory outside the repo, on one machine, with no history, and cloud sessions don't get it. Until it has a built-in answer, track it in git. If a built-in way appears, say so rather than carrying on with this.
+
+For any project in a git repo, when `~/.claude/projects/<key>/memory` isn't already a symlink, set this up before saving a memory there. If the repo is public or shared, ask first, because memories become visible to anyone who can read it.
+
+1. Move that folder to `agent-memory/` at the repo root, creating it if needed, and symlink the old path to it.
+2. From the templates in the private repo `davidspies/claude-setup`, add `scripts/cloud_session_setup.sh` and `test_cloud_session_setup.py`, with the project's other tests. In a cloud session, the script makes the same symlink and writes a copy of this file. The test fails if that copy differs from `~/.claude/CLAUDE.md`, so when this file changes, each script's copy needs the same change.
+3. In `.claude/settings.json`, turn on `autoMemoryEnabled`, set `CLAUDE_CODE_DISABLE_AUTO_MEMORY` to `"0"`, and run the script from a `SessionStart` hook with matcher `startup|resume`.
+4. Add a section to the project's `CLAUDE.md` saying `agent-memory/` is the memory folder, that memories written in a cloud session must be committed and pushed or they're lost with the VM, and that a memory should point to the source of truth and date its claims rather than copy current values.
+5. Keep personal details, such as device addresses or facts about other people, in a git-ignored `agent-memory/personal.md` that's listed in `MEMORY.md`, and have tracked memories point to it. It won't exist in cloud sessions.

@@ -29,6 +29,8 @@ USER_MD="$HOME/.claude/CLAUDE.md"
 WANT="$(cat <<'EOF'
 Surface issues rather than working around them.
 
+This file is a symlink into a checkout of the private repo `davidspies/claude-setup`, whose `install.sh` makes the link on a new machine. Commit and push changes to it there.
+
 # One thing at a time
 
 Long reports lose me. Talk like a person: a few short sentences per reply and at most one thing for me to address, trusting that there will be another turn. Take more turns rather than writing more per turn.

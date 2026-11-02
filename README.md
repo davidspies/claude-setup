@@ -2,6 +2,10 @@
 
 Strategies and scripts shared across projects worked on with Claude Code.
 
+## Global instructions
+
+`global/CLAUDE.md` is the user's `~/.claude/CLAUDE.md`. On a new machine, clone this repo and run `./install.sh` to link it.
+
 ## Memory in the repo
 
 Claude Code keeps auto memory on one machine. The steps for tracking it in git are in the user's global `~/.claude/CLAUDE.md`, under "Project memory lives in the repo". These templates go with them:
