@@ -4,6 +4,12 @@ Surface issues rather than working around them.
 
 No fallbacks, catch-alls, default behaviors or exception handling that keeps things going. Let it crash, and fix the crash as soon as it happens. Supporting more than one case is fine when each one is explicit: use what's there, and fail when nothing is. Refuse what's wrong rather than quietly fixing it up.
 
+# Defaults
+
+What's been decided is the default. When something graduates from trial to decision, flip the default in the same change, so the agreed setup never needs a flag, an environment variable or an override.
+
+Each setting has exactly one owner, in a git-tracked file. Layers beneath it take the value as required, with no default of their own that something above overrides. Change a setting by editing that file and committing, not by typing arguments.
+
 # Long commands in the background
 
 Run anything that takes more than a few seconds, such as test suites and builds, as a background task, and wait for its notification. My messages queue behind a command in the foreground.

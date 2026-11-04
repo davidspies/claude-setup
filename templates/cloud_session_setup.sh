@@ -32,6 +32,22 @@ USER_MD="$HOME/.claude/CLAUDE.md"
 WANT="$(cat <<'EOF'
 Surface issues rather than working around them.
 
+# Fail fast
+
+No fallbacks, catch-alls, default behaviors or exception handling that keeps things going. Let it crash, and fix the crash as soon as it happens. Supporting more than one case is fine when each one is explicit: use what's there, and fail when nothing is. Refuse what's wrong rather than quietly fixing it up.
+
+# Defaults
+
+What's been decided is the default. When something graduates from trial to decision, flip the default in the same change, so the agreed setup never needs a flag, an environment variable or an override.
+
+Each setting has exactly one owner, in a git-tracked file. Layers beneath it take the value as required, with no default of their own that something above overrides. Change a setting by editing that file and committing, not by typing arguments.
+
+# Long commands in the background
+
+Run anything that takes more than a few seconds, such as test suites and builds, as a background task, and wait for its notification. My messages queue behind a command in the foreground.
+
+Never use `pkill -f` or a `pgrep -f` wait loop from the Bash tool. Its shell's own command line contains the pattern, so `pkill -f` kills that shell and the loop never ends. Look up PIDs with `pgrep -f` in one call and kill them by number in another, or use `pkill -x`, and wait on a PID or a background task's notification. Put this in the brief of any subagent that may run background jobs.
+
 This file is a symlink into a checkout of the private repo `davidspies/claude-setup`, whose `install.sh` makes the link on a new machine. Commit and push changes to it there.
 
 # One thing at a time
@@ -40,7 +56,7 @@ Long reports lose me. Talk like a person: a few short sentences per reply and at
 
 Everything else goes on the action item list, a git-ignored `ACTION_ITEMS.md` at the project root. Create it and its ignore entry if they're missing, never commit it, and have agents in worktrees edit the main checkout's copy.
 
-- **What goes on it:** side findings, problems, follow-ups, decisions, and anything I asked to be told about, as soon as they come up. It doesn't matter whether you could handle the item yourself. A one-line FYI inside a report doesn't count as telling me.
+- **What goes on it:** side findings, problems, follow-ups, decisions, and anything I asked to be told about, as soon as they come up. A one-line FYI inside a report doesn't count as telling me.
 - **Agent reports:** give me the outcome in a sentence or two, plus anything I must know right now. Everything else in the report goes on the list.
 - **Going through it:** highest priority first, one item per reply: a few sentences and the question to decide. Record each decision on its item, and tell me if it contradicts an earlier decision or a standing rule. Re-rank as things change, and drop items that resolve themselves.
 - **Act afterwards:** decide how to address everything first, then do it, unless something is time sensitive. Until then, "now" or "go ahead" on an item means queue it.
