@@ -66,5 +66,7 @@ if [[ -e "$USER_MD" ]]; then
   [[ "$(cat "$USER_MD")" == "$WANT" ]] || {
     echo "cloud_session_setup: $USER_MD exists with other content; not overwriting it" >&2; exit 1; }
 else
+  # In a worktree, nothing above has made ~/.claude.
+  mkdir -p "$(dirname "$USER_MD")"
   printf '%s\n' "$WANT" > "$USER_MD"
 fi
