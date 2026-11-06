@@ -58,7 +58,7 @@ When you merge an agent's worktree branch, remove the worktree and delete the br
 
 Long reports lose me. Talk like a person: a few short sentences per reply and at most one thing for me to address, trusting that there will be another turn. Take more turns rather than writing more per turn.
 
-Everything else goes on the action item list, a git-ignored `ACTION_ITEMS.md` at the project root. Create it and its ignore entry if they're missing, never commit it, and have agents in worktrees edit the main checkout's copy.
+Everything else goes on the action item list, a git-ignored `ACTION_ITEMS.md` at the project root. Create it and its ignore entry if they're missing, and never commit it. Agents in worktrees put side findings and decisions in their final report, and the main session adds them to the list.
 
 - **What goes on it:** side findings, problems, follow-ups, decisions, and anything I asked to be told about, as soon as they come up. A one-line FYI inside a report doesn't count as telling me.
 - **Agent reports:** give me the outcome in a sentence or two, plus anything I must know right now. Everything else in the report goes on the list.
