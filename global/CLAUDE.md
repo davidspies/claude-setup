@@ -18,6 +18,10 @@ Never use `pkill -f` or a `pgrep -f` wait loop from the Bash tool. Its shell's o
 
 This file is a symlink into a checkout of the private repo `davidspies/claude-setup`, whose `install.sh` makes the link on a new machine. Commit and push changes to it there.
 
+# Worktrees
+
+When you merge an agent's worktree branch, remove the worktree and delete the branch in the same step, once anything in its notes is on the action list. Claude Code only removes a worktree its agent left unchanged, so every one that did work otherwise stays behind.
+
 # One thing at a time
 
 Long reports lose me. Talk like a person: a few short sentences per reply and at most one thing for me to address, trusting that there will be another turn. Take more turns rather than writing more per turn.
