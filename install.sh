@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Links ~/.claude/CLAUDE.md and each skill in global/skills to this checkout's copies. Safe to run again. It
+# Links ~/.claude/CLAUDE.md and each skill in global/skills to this checkout's copies, and adds the folders
+# sessions may read to ~/.claude/settings.json. Safe to run again. It
 # refuses to replace a file with different content, so nothing gets lost.
 set -euo pipefail
 
@@ -28,4 +29,16 @@ for skill in "$REPO"/global/skills/*/; do
   fi
   ln -sfn "${skill%/}" "$link"
   echo "linked $link -> ${skill%/}"
+done
+
+# Folders every session may read without asking, added to permissions.additionalDirectories in
+# ~/.claude/settings.json. Only that list is touched; the rest of the file is per machine and left alone.
+# /voice reads the Read Hands Free repo's docs and tools.
+SETTINGS="$HOME/.claude/settings.json"
+[[ -e "$SETTINGS" ]] || echo '{}' > "$SETTINGS"
+for dir in "$HOME/projects/readhandsfree"; do
+  tmp="$(mktemp)"
+  jq --arg d "$dir" '.permissions.additionalDirectories |= ((. // []) + [$d] | unique)' "$SETTINGS" > "$tmp"
+  mv "$tmp" "$SETTINGS"
+  echo "readable without asking: $dir"
 done
