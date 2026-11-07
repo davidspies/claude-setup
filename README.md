@@ -4,7 +4,7 @@ Strategies and scripts shared across projects worked on with Claude Code.
 
 ## Global instructions
 
-`global/CLAUDE.md` is the user's `~/.claude/CLAUDE.md`. On a new machine, clone this repo and run `./install.sh` to link it.
+`global/CLAUDE.md` is the user's `~/.claude/CLAUDE.md`, and each folder in `global/skills/` is one of their skills in `~/.claude/skills/`. On a new machine, clone this repo and run `./install.sh` to link them. The `voice` skill needs the Read Hands Free checkout at `~/projects/readhandsfree`.
 
 ## New projects in the cloud
 
