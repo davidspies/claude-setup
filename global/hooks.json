@@ -1,8 +1,80 @@
 {
-  "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "$HOME/projects/readhandsfree/reader/server/tools/claude_code_hook", "timeout": 10}]}],
-  "Stop": [{"hooks": [{"type": "command", "command": "$HOME/projects/readhandsfree/reader/server/tools/claude_code_hook", "timeout": 10}]}],
-  "StopFailure": [{"hooks": [{"type": "command", "command": "$HOME/projects/readhandsfree/reader/server/tools/claude_code_hook", "timeout": 10}]}],
-  "SubagentStart": [{"hooks": [{"type": "command", "command": "$HOME/projects/readhandsfree/reader/server/tools/claude_code_hook", "timeout": 10}]}],
-  "SubagentStop": [{"hooks": [{"type": "command", "command": "$HOME/projects/readhandsfree/reader/server/tools/claude_code_hook", "timeout": 10}]}],
-  "SessionEnd": [{"hooks": [{"type": "command", "command": "$HOME/projects/readhandsfree/reader/server/tools/claude_code_hook", "timeout": 10}]}]
+  "UserPromptSubmit": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "$HOME/projects/readhandsfree/reader/server/tools/claude_code_hook",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "Stop": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "$HOME/projects/readhandsfree/reader/server/tools/claude_code_hook",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "StopFailure": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "$HOME/projects/readhandsfree/reader/server/tools/claude_code_hook",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "SubagentStart": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "$HOME/projects/readhandsfree/reader/server/tools/claude_code_hook",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "SubagentStop": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "$HOME/projects/readhandsfree/reader/server/tools/claude_code_hook",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "SessionEnd": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "$HOME/projects/readhandsfree/reader/server/tools/claude_code_hook",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "TaskStop",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "$HOME/projects/readhandsfree/reader/server/tools/claude_code_hook",
+          "timeout": 10
+        }
+      ]
+    }
+  ]
 }
