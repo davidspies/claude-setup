@@ -4,7 +4,7 @@ Strategies and scripts shared across projects worked on with Claude Code.
 
 ## Global instructions
 
-`global/CLAUDE.md` is the user's `~/.claude/CLAUDE.md`, and each folder in `global/skills/` is one of their skills in `~/.claude/skills/`. On a new machine, clone this repo and run `./install.sh` to link them. The `voice` skill needs the Read Hands Free checkout at `~/projects/readhandsfree`. `install.sh` also adds that folder to `permissions.additionalDirectories` in `~/.claude/settings.json`, so sessions can read it without asking; the rest of that file is per machine and left alone. It's safe to run again.
+`global/CLAUDE.md` is the user's `~/.claude/CLAUDE.md`, and each folder in `global/skills/` is one of their skills in `~/.claude/skills/`. On a new machine, clone this repo and run `./install.sh` to link them. The `voice` skill needs the Read Hands Free checkout at `~/projects/readhandsfree`. `install.sh` also adds that folder to `permissions.additionalDirectories` in `~/.claude/settings.json`, so sessions can read it without asking, and adds the hooks in `global/hooks.json` to that file's `hooks`, which let the Read Hands Free app show whether a session talking through `/voice` is working and how many subagents it has running (they do nothing in any other session). The rest of that file is per machine and left alone. It's safe to run again.
 
 ## New projects in the cloud
 
