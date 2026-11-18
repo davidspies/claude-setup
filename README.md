@@ -23,6 +23,8 @@ Claude Code keeps auto memory on one machine. The steps for tracking it in git a
 
 When copying the script, replace the copy in it with the current `~/.claude/CLAUDE.md`. The copy in this template isn't kept up to date.
 
+After changing `global/CLAUDE.md`, run `./sync_copies.py`. It writes the new text into the copy in each project listed at its top; then run that project's test, commit and push there. Add a project to the list when it gets the script.
+
 ## Installs for cloud sessions
 
 The cloud environment is shared by every project, so its setup script only runs whatever each project asks for:
