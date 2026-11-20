@@ -18,8 +18,10 @@ fi
 ln -sfn "$SOURCE" "$TARGET"
 echo "linked $TARGET -> $SOURCE"
 
-# Each skill, as ~/.claude/skills/NAME. A real folder there of the same name is left alone, and refused.
+# Each skill, as ~/.claude/skills/NAME. A real folder there of the same name is left alone, and refused. With no
+# skills here the pattern matches nothing, and nullglob makes the loop run no times.
 mkdir -p "$HOME/.claude/skills"
+shopt -s nullglob
 for skill in "$REPO"/global/skills/*/; do
   name="$(basename "$skill")"
   link="$HOME/.claude/skills/$name"
@@ -33,7 +35,7 @@ done
 
 # Folders every session may read without asking, added to permissions.additionalDirectories in
 # ~/.claude/settings.json. Only that list is touched; the rest of the file is per machine and left alone.
-# /voice reads the Read Hands Free repo's docs and tools.
+# The Read Hands Free checkout's docs are read from other projects' sessions.
 SETTINGS="$HOME/.claude/settings.json"
 [[ -e "$SETTINGS" ]] || echo '{}' > "$SETTINGS"
 for dir in "$HOME/projects/readhandsfree"; do
@@ -42,13 +44,3 @@ for dir in "$HOME/projects/readhandsfree"; do
   mv "$tmp" "$SETTINGS"
   echo "readable without asking: $dir"
 done
-
-# The hooks in global/hooks.json, added to each event's list in ~/.claude/settings.json, leaving any others there.
-# They let the Read Hands Free app show whether a Claude Code session talking through /voice is working, and how many
-# subagents it has running. For a session that isn't, the hook does nothing (see its file, tools/claude_code_hook).
-tmp="$(mktemp)"
-jq --slurpfile ours "$REPO/global/hooks.json" '
-  .hooks = reduce ($ours[0] | to_entries[]) as $e (.hooks // {}; .[$e.key] = (((.[$e.key] // []) - $e.value) + $e.value))
-' "$SETTINGS" > "$tmp"
-mv "$tmp" "$SETTINGS"
-echo "hooks added from global/hooks.json: $(jq -r 'keys | join(", ")' "$REPO/global/hooks.json")"
