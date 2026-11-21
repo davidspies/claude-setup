@@ -2,6 +2,10 @@
 # Links ~/.claude/CLAUDE.md and each skill in global/skills to this checkout's copies, and adds the folders
 # sessions may read to ~/.claude/settings.json. Safe to run again. It
 # refuses to replace a file with different content, so nothing gets lost.
+#
+# The same on a workstation and in a cloud session, where the cloud environment's setup script runs it from
+# this repo attached to the session (README, "Installs for cloud sessions"). Nothing here depends on where
+# the checkout is.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -35,12 +39,18 @@ done
 
 # Folders every session may read without asking, added to permissions.additionalDirectories in
 # ~/.claude/settings.json. Only that list is touched; the rest of the file is per machine and left alone.
-# The Read Hands Free checkout's docs are read from other projects' sessions.
+# The Read Hands Free checkout's docs are read from other projects' sessions. It's the checkout beside this
+# one: ~/projects/readhandsfree on the workstation, and /home/user/readhandsfree in a cloud session it's
+# attached to. Where there's none beside this one, as in a cloud session without it, there's nothing to make
+# readable, and this says so rather than adding a path that isn't there.
 SETTINGS="$HOME/.claude/settings.json"
-[[ -e "$SETTINGS" ]] || echo '{}' > "$SETTINGS"
-for dir in "$HOME/projects/readhandsfree"; do
+READHANDSFREE="$(dirname "$REPO")/readhandsfree"
+if [[ -d "$READHANDSFREE" ]]; then
+  [[ -e "$SETTINGS" ]] || echo '{}' > "$SETTINGS"
   tmp="$(mktemp)"
-  jq --arg d "$dir" '.permissions.additionalDirectories |= ((. // []) + [$d] | unique)' "$SETTINGS" > "$tmp"
+  jq --arg d "$READHANDSFREE" '.permissions.additionalDirectories |= ((. // []) + [$d] | unique)' "$SETTINGS" > "$tmp"
   mv "$tmp" "$SETTINGS"
-  echo "readable without asking: $dir"
-done
+  echo "readable without asking: $READHANDSFREE"
+else
+  echo "no Read Hands Free checkout at $READHANDSFREE; nothing added to $SETTINGS"
+fi
