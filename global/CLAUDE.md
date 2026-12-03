@@ -65,7 +65,7 @@ Run anything that takes more than a few seconds, such as test suites and builds,
 
 Never use `pkill -f` or a `pgrep -f` wait loop from the Bash tool. Its shell's own command line contains the pattern, so `pkill -f` kills that shell and the loop never ends. Look up PIDs with `pgrep -f` in one call and kill them by number in another, or use `pkill -x`, and wait on a PID or a background task's notification. Put this in the brief of any subagent that may run background jobs.
 
-This file is a symlink into a checkout of the private repo `davidspies/claude-setup`, whose `install.sh` makes the link on a new machine. Commit and push changes to it there.
+This file is a symlink into a checkout of the repo `davidspies/claude-setup`, whose `install.sh` makes the link on a new machine. Commit and push changes to it there.
 
 # Worktrees
 
@@ -95,7 +95,7 @@ Claude Code keeps auto memory outside the repo, on one machine, with no history,
 For any project in a git repo, when `~/.claude/projects/<key>/memory` isn't already a symlink, set this up before saving a memory there. If the repo is public or shared, ask first, because memories become visible to anyone who can read it.
 
 1. Move that folder to `agent-memory/` at the repo root, creating it if needed, and symlink the old path to it.
-2. From the templates in the private repo `davidspies/claude-setup`, add `scripts/cloud_session_setup.sh` and `test_cloud_session_setup.py`, with the project's other tests. At each session start, the script makes the same symlink, so a fresh clone sets itself up, and that's all it does; the test checks the link. A cloud session gets this file the way a workstation does: attach `davidspies/claude-setup` to the session, and the cloud environment's setup script runs its `install.sh`, which links it. Until 2026-11-21 each project's script carried a copy of this file and a test that the copy matched; that was two of them to keep the same, and in a project shared with someone else it would hand them my rules as theirs.
+2. From the templates in the repo `davidspies/claude-setup`, add `scripts/cloud_session_setup.sh` and `test_cloud_session_setup.py`, with the project's other tests. At each session start, the script makes the same symlink, so a fresh clone sets itself up, and that's all it does; the test checks the link. A cloud session gets this file the way a workstation does: attach `davidspies/claude-setup` to the session, and the cloud environment's setup script runs its `install.sh`, which links it. Until 2026-11-21 each project's script carried a copy of this file and a test that the copy matched; that was two of them to keep the same, and in a project shared with someone else it would hand them my rules as theirs.
 3. In `.claude/settings.json`, turn on `autoMemoryEnabled`, set `CLAUDE_CODE_DISABLE_AUTO_MEMORY` to `"0"`, and run the script from a `SessionStart` hook with matcher `startup|resume`.
 4. Add a section to the project's `CLAUDE.md` saying `agent-memory/` is the memory folder, that memories written in a cloud session must be committed and pushed or they're lost with the VM, and that a memory should point to the source of truth and date its claims rather than copy current values.
 5. Keep personal details, such as device addresses or facts about other people, in a git-ignored `agent-memory/personal.md` that's listed in `MEMORY.md`, and have tracked memories point to it. It won't exist in cloud sessions.
