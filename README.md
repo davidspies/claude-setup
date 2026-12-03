@@ -14,7 +14,7 @@ Until 2026-11-21 each project's `scripts/cloud_session_setup.sh` instead carried
 
 A session without claude-setup attached has no global rules at all. Nothing in a project makes up for that any more, and the environment's script doesn't stop for it (see below), so the Instructions field in the Claude settings, which reaches every cloud session, has to say so:
 
-> In a Claude Code cloud session with no `~/.claude/CLAUDE.md`, say so before anything else: my global rules are missing, because the private repo `davidspies/claude-setup` isn't attached or the environment's setup script didn't link it. Attach it and follow its `global/CLAUDE.md`.
+> In a Claude Code cloud session with no `~/.claude/CLAUDE.md`, say so before anything else: my global rules are missing, because the repo `davidspies/claude-setup` isn't attached or the environment's setup script didn't link it. Attach it and follow its `global/CLAUDE.md`.
 
 Until 2026-11-21 that field read "on a project with no `agent-memory/` folder, attach the private repo `davidspies/claude-setup` and follow its `global/CLAUDE.md`", which no longer covers a set-up project started without claude-setup. A session saw the old text on 2026-11-01, but auto mode blocked it attaching the repo until the user asked directly.
 
