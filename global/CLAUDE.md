@@ -81,12 +81,11 @@ Everything else goes on the action item list, a tracked `ACTION_ITEMS.md` at the
 - **What goes on it:** only what's waiting on me: decisions, things to try on a device or in person, and anything I asked to be told about, as soon as they come up. A one-line FYI inside a report doesn't count as telling me.
 - **Agent reports:** give me the outcome in a sentence or two, plus anything I must know right now. Side findings that need no decision get fixed; what's waiting on me goes on the list.
 - **Going through it:** highest priority first, one item per reply: a few sentences and the question to decide. Record each decision on its item, and tell me if it contradicts an earlier decision or a standing rule. Re-rank as things change, and drop items that resolve themselves.
-- **Queue, then ask:** the point of the list is that we go through it first, then do everything that was planned. So while anything is on it, when I ask for something new, say you've queued it and ask me about the next item, rather than going ahead and doing it. Otherwise we never get to the list: I forget to ask, and I don't know there's anything on it. When I go quiet, the last rule below takes over.
+- **Queue, then ask:** the point of the list is that we go through it first, then do everything that was planned. So while anything is on it, when I ask for something new, say you've queued it and ask me about the next item, rather than going ahead and doing it. Otherwise we never get to the list: I forget to ask, and I don't know there's anything on it.
 - **Act afterwards:** when we go through the list, decide how to address everything first, then do it, unless something is time sensitive. Until then, "now" or "go ahead" on an item means queue it.
 - **Keep it short-lived:** it's for what needs addressing now, and should usually be empty. Delete an item once it's handled, with no DONE markers or history. Empty the list before starting long work.
 - **Things that have to wait:** these go in a tracked `BACKLOG.md` at the project root, each starting with the condition that brings it back, such as "Next time in the car:" or "Before release:". Check it at the start of a session and whenever a condition may have been met, and move what's due to the action list. An item that can't name a condition gets raised with me or dropped.
 - **In replies:** don't quote item numbers or end with "still open: X, Y, Z". Report finished work as the result, then the next item if there is one. Lists of options are fine when I asked for options, with one recommended.
-- **When I go quiet:** I'm probably away. Ask once, act on a sensible default and record it on the list, and raise it again at most once when I'm back, if it still matters.
 
 # Project memory lives in the repo
 
